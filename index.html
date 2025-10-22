@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experimento Interactivo</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Sección 1: Contexto -->
+    <section id="section1" class="section active">
+        <h1>Contexto del Experimento</h1>
+        <div class="content-wrapper">
+            <div id="canvas-container-1" class="canvas-container">
+                <div class="loading">Cargando modelo 3D...</div>
+            </div>
+            <div class="button-group">
+                <button class="speech-btn" data-text-index="0">
+                    🔊 Propósito
+                </button>
+                <button class="speech-btn" data-text-index="1">
+                    🔊 Contexto
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 2: Experimentación -->
+    <section id="section2" class="section">
+        <h1>Instrucciones Experimentales</h1>
+        <div class="split-layout">
+            <div class="left-panel">
+                <div id="canvas-container-2" class="canvas-container">
+                    <div class="loading">Cargando modelo 3D...</div>
+                </div>
+            </div>
+            <div class="right-panel">
+                <div id="gifs-container"></div>
+                <div id="qr-container"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 3: Test -->
+    <section id="section3" class="section">
+        <h1>Evaluación</h1>
+        <div class="construction">
+            <div class="construction-icon">🚧</div>
+            <h2>En Construcción</h2>
+            <p>Esta sección estará disponible próximamente</p>
+        </div>
+    </section>
+
+    <!-- Navegación inferior -->
+    <nav class="bottom-nav">
+        <button class="nav-btn active" data-section="section1">
+            Contexto
+        </button>
+        <button class="nav-btn" data-section="section2">
+            🔬 Experimentación
+        </button>
+        <button class="nav-btn" data-section="section3">
+            Test
+        </button>
+    </nav>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/glb-controller.js"></script>
+    <script src="js/section1-speaker.js"></script>
+    <script src="js/section2-speaker.js"></script>
+    <script src="js/section2-gifs.js"></script>
+    <script src="js/section2-qr.js"></script>
+    <script>
+        // Sistema de navegación
+        const sections = document.querySelectorAll('.section');
+        const navButtons = document.querySelectorAll('.nav-btn');
+
+        navButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetSection = btn.dataset.section;
+                
+                // Detener todos los audios
+                window.speechSynthesis.cancel();
+                
+                // Cambiar sección activa
+                sections.forEach(s => s.classList.remove('active'));
+                navButtons.forEach(b => b.classList.remove('active'));
+                
+                document.getElementById(targetSection).classList.add('active');
+                btn.classList.add('active');
+                
+                // Actualizar GLB según sección
+                if (targetSection === 'section1') {
+                    GLBController.moveToContainer('canvas-container-1');
+                } else if (targetSection === 'section2') {
+                    GLBController.moveToContainer('canvas-container-2');
+                }
+            });
+        });
+
+        // Inicializar
+        window.addEventListener('DOMContentLoaded', () => {
+            GLBController.init('canvas-container-1');
+        });
+    </script>
+</body>
+</html>
